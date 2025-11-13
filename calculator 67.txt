@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>67 Calculator</title>
+<style>
+    body {
+        background: #f0f0f0;
+        font-family: Arial;
+        text-align: center;
+        padding-top: 40px;
+    }
+
+    #screen {
+        width: 260px;
+        height: 60px;
+        background: #cfe3cf;
+        margin: 0 auto 20px;
+        border-radius: 10px;
+        font-size: 40px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: 10px;
+        color: #333;
+        border: 2px solid #999;
+    }
+
+    button {
+        width: 60px;
+        height: 60px;
+        margin: 5px;
+        font-size: 25px;
+        border: none;
+        border-radius: 10px;
+        background: #333;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="screen">0</div>
+
+<button>7</button>
+<button>8</button>
+<button>9</button>
+<button>+</button><br>
+
+<button>4</button>
+<button>5</button>
+<button>6</button>
+<button>-</button><br>
+
+<button>1</button>
+<button>2</button>
+<button>3</button>
+<button>=</button><br>
+
+<button>0</button>
+<button>C</button>
+
+<script>
+    const screen = document.getElementById("screen");
+    const buttons = document.querySelectorAll("button");
+
+    buttons.forEach(btn => {
+        btn.onclick = () => {
+            if (btn.innerText === "=") {
+                screen.innerText = "67";
+            } else if (btn.innerText === "C") {
+                screen.innerText = "0";
+            } else {
+                if (screen.innerText === "0") screen.innerText = btn.innerText;
+                else screen.innerText += btn.innerText;
+            }
+        };
+    });
+</script>
+
+</body>
+</html>
